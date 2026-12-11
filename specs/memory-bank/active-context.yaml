@@ -1,5 +1,5 @@
 meta:
-  release: 0.1.16.1
+  release: 0.1.16.2
   repo: github.com/BallLightningAB/thebuildercoil
   pdd_version: "v0.3.0"
   current_changes: see specs/current-changes/
@@ -36,6 +36,20 @@ guardrails:
     # Note: the former "Integrate with Chronomation API (Phase 2)" next step was
     # retired in v0.1.12 — Chronomation is paused and archived under Ball Lightning.
     recent_done:
+      - id: dependency-security-review-2026-12-11
+        issue: "Dependency maintenance / PR #67"
+        title: "Fix Seroval and ws advisories and preserve dependency safeguards"
+        status: done
+        links:
+          pr: "https://github.com/BallLightningAB/thebuildercoil/pull/67"
+        deliverables:
+          - "[I3Fix] Patch Seroval and ws while retaining main's security overrides"
+          - "[I3Test] Verify dependency audits, localization, publication and production packaging"
+          - "[I3Docs] Record the dependency review and the checks required after push"
+        remaining_deliverables: []
+        progress_log:
+          - covers: [I3Fix, I3Test, I3Docs]
+            note: "2026-12-11. Repaired PR #67's frozen install and retained patched esbuild, postcss-selector-parser and launch-editor. Seroval 1.7.7 addresses two runtime alerts and ws 8.23.2 addresses a high-severity development dependency advisory. Both npm audits and all 12 tests passed. The production preview served English dates under Swedish locale settings, 28 published feed items, and 404s for the three drafts and the retired newsletter. GitHub and Vercel results are tracked on the PR. See current-changes/dependency-security-review-2026-12-11.md."
       - id: dependency-security-review-2026-10-26
         issue: "Dependency maintenance / PR #61"
         title: "Repair grouped dependency update and migrate Biome 2.6 configuration"

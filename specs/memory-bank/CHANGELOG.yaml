@@ -1,8 +1,21 @@
 entries:
+  - date: "2026-12-11"
+    version: 0.1.16.2
+    issue: "Dependency maintenance / PR #67"
+    commit: "pending"
+    status: done
+    title: "fix(security): patch Seroval and development WebSocket dependencies"
+    details: |-
+      - Resolve Seroval to 1.7.7 for both runtime injection advisories.
+      - Resolve development-only ws to 8.23.2 for the high-severity denial-of-service advisory.
+      - Preserve the patched esbuild, postcss-selector-parser, and launch-editor resolutions and the existing pnpm overrides.
+      - Verify the frozen install, both dependency audits, all 12 tests, the production build, and the English routes, feed, and draft visibility.
+
+      Refs: v0.1.16.2 I3Fix I3Test I3Docs PR-67
   - date: "2026-10-28"
     version: 0.1.16.1
     issue: "Content / blog hero follow-up"
-    commit: "pending"
+    commit: "c803ac2d4c4c0d9c30b91194c03bc2c492e947ed"
     status: done
     title: "fix(content): add square hero to AI maintenance article"
     details: |-
@@ -579,32 +592,3 @@ entries:
       - Reorganize project documentation to clearly separate local and shared resources
 
       Refs: v0.1.8.8
-  - date: "2026-01-06"
-    version: 0.1.8.7
-    issue: "Content"
-    commit: 6a559ba368fd514eca39ada1c0d5ad9442b936ef
-    status: done
-    title: "feat(content): publish blog post on TypeScript code quality with Biome and agentic coding"
-    details: |-
-      - Write and publish blog post about maintaining code quality with AI assistance
-      - Document workflow for using Biome with Ultracite preset in agentic development
-      - Share practical tips for enforcing consistent TypeScript patterns
-      - Address skepticism about AI-generated code quality
-      - Add hero image and optimize metadata for SEO
-
-      Refs: v0.1.8.7
-  - date: "2026-01-06"
-    version: 0.1.8.6
-    issue: "UI improvement"
-    commit: 4f8c9b3d2e7a8b5c6d9f1a2b3e4c5d6f7a8b9c0d
-    status: done
-    title: "feat(ui): update GitHub contribution graph to show rolling 12 months"
-    details: |-
-      - Modify GitHub contribution graph to display last 12 months instead of current year only
-      - Update date filtering logic to show rolling window ending today
-      - Change display text from year to "last 12 months" for clarity
-      - Align with GitHub's profile contribution graph behavior
-      - Add .biomeignore file to exclude node_modules from Biome linting
-      - Fix IDE lint errors caused by checking dependency type definitions
-
-      Refs: v0.1.8.6
