@@ -1,8 +1,21 @@
 entries:
   - date: "2026-12-11"
+    version: 0.1.16.3
+    issue: "Dependency maintenance / PR #71"
+    commit: "pending"
+    status: done
+    title: "chore(deps): apply the grouped update and retain security fixes"
+    details: |-
+      - Apply the grouped dependency upgrade after the Seroval and development WebSocket fixes reached production.
+      - Retain the existing lockfile overrides and the patched Seroval, ws, esbuild, postcss-selector-parser, and launch-editor resolutions.
+      - Supply Node's Blob to the Shiki tests where jsdom lacks Blob.stream() and verify highlighting, annotations, and HTML escaping.
+      - Revalidate the frozen install, both audits, application tests, production build, and English routes and feed.
+
+      Refs: v0.1.16.3 I3Fix I3Test I3Docs PR-71
+  - date: "2026-12-11"
     version: 0.1.16.2
     issue: "Dependency maintenance / PR #67"
-    commit: "pending"
+    commit: "645b1e8cfbf8270f4056dd29f886a1b75f909f88"
     status: done
     title: "fix(security): patch Seroval and development WebSocket dependencies"
     details: |-
@@ -575,20 +588,3 @@ entries:
       - Update file structure overview to reflect actual brand-system repository contents
 
       Refs: v0.1.8.9
-  - date: "2026-01-21"
-    version: 0.1.8.8
-    issue: "Documentation"
-    commit: 69b2189bc8b65eb6e4eb1951dce00337243a6800
-    status: done
-    title: "refactor(docs): update references to shared brand system and reorganize documentation"
-    details: |-
-      - Refactored pdd-thebuildercoil.yaml to use the new shared brand system in combination with the new slim thebuildercoil-pdd.yaml
-      - Update README.md to reference new shared brand system repository
-      - Add dedicated section for shared ecosystem resources with proper links
-      - Update all PDD references from shared-pdd.yaml to shared-ecosystem-pdd.yaml
-      - Fix internal reference paths for PDD and changelog in active-context.yaml
-      - Synchronize PDD version to v0.2 across all documents
-      - Move optional-visual-refresh.yaml to brand-system repository
-      - Reorganize project documentation to clearly separate local and shared resources
-
-      Refs: v0.1.8.8

@@ -1,8 +1,20 @@
+import { Blob as NodeBlob } from "node:buffer";
 import { render, waitFor } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { expect, it } from "vitest";
+import { afterAll, beforeAll, expect, it, vi } from "vitest";
 import { CodeBlockContent } from "./index";
 import { CodeBlockContent as ServerCodeBlockContent } from "./server";
+
+beforeAll(() => {
+	// Shiki streams its embedded WASM, which requires Blob.stream().
+	if (typeof globalThis.Blob.prototype.stream !== "function") {
+		vi.stubGlobal("Blob", NodeBlob);
+	}
+});
+
+afterAll(() => {
+	vi.unstubAllGlobals();
+});
 
 it("highlights client code with both themes and preserves diff annotations", async () => {
 	const { container } = render(
