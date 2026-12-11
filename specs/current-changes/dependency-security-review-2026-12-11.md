@@ -10,7 +10,7 @@ This review covers the Seroval update on December 11, 2026. PR #67 was already b
 
 - Node 24.12.0 and pnpm 10.23.0 passed frozen install, Ultracite, formatting, lint, typecheck, all 12 tests, and the production build. Production and full audits found zero vulnerabilities.
 - Production preview verified English HTML and dates with a Swedish locale and Stockholm timezone, seven public pages, the 28-item feed and its CORS header, and 404s for the drafts and retired newsletter.
-- The PR tracks Validate, Gitleaks and Vercel results for the pushed commit. GitHub's two runtime alerts refer to the default branch and remain open until that branch receives the fix.
+- Main Validate, Gitleaks and the Vercel production deployment passed on 645b1e8. Live requests with Swedish Accept-Language headers verified all seven public pages, the 28-item feed, and the four expected 404s. GitHub marked both runtime Seroval alerts fixed. [Validate](https://github.com/BallLightningAB/thebuildercoil/actions/runs/48885967254), [Gitleaks](https://github.com/BallLightningAB/thebuildercoil/actions/runs/48885967332), [Deployment](https://vercel.com/balllightning-team/thebuildercoil/C5zumDumHNoGUDUScbg3jRf9NjMA)
 - Reviewed the open queue and prioritized this fix before grouped dependency updates in #71, then the CI action upgrades in #64 and #65.
 
 Refs: v0.1.16.2 I3Fix I3Test I3Docs PR-67

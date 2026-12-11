@@ -1,5 +1,5 @@
 meta:
-  release: 0.1.16.2
+  release: 0.1.16.3
   repo: github.com/BallLightningAB/thebuildercoil
   pdd_version: "v0.3.0"
   current_changes: see specs/current-changes/
@@ -36,6 +36,22 @@ guardrails:
     # Note: the former "Integrate with Chronomation API (Phase 2)" next step was
     # retired in v0.1.12 — Chronomation is paused and archived under Ball Lightning.
     recent_done:
+      - id: grouped-dependency-review-2026-12-11
+        issue: "Dependency maintenance / PR #71"
+        title: "Verify grouped dependency updates after the December security repair"
+        status: done
+        links:
+          pr: "https://github.com/BallLightningAB/thebuildercoil/pull/71"
+        deliverables:
+          - "[I3Fix] Restore lockfile overrides and retain patched dependency versions"
+          - "[I3Test] Verify Shiki highlighting, English route content and the production build"
+          - "[I3Docs] Record the dependency review and CI status"
+        remaining_deliverables: []
+        progress_log:
+          - covers: [I3Fix, I3Test, I3Docs]
+            note: "2026-12-11. Restored the pnpm overrides, kept Seroval 1.7.7 and ws 8.23.2 from PR #67, and supplied Node's Blob to the Shiki tests where jsdom lacks streaming. Frozen install, both audits, all 12 tests, the production build and the Swedish-locale preview passed. See current-changes/grouped-dependency-review-2026-12-11.md and the PR for hosted checks."
+          - covers: [I3Fix, I3Test, I3Docs]
+            note: "2026-12-11. Reapplied the reviewed dependency graph on top of the deployed PR #67 fix. GitHub marked both Seroval alerts fixed after that merge. Prepared release 0.1.16.3 for the grouped update and recorded the actual security merge commit."
       - id: dependency-security-review-2026-12-11
         issue: "Dependency maintenance / PR #67"
         title: "Fix Seroval and ws advisories and preserve dependency safeguards"
