@@ -1,13 +1,10 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { resolve } from "node:path";
 
 export default defineConfig({
-	plugins: [
-		tanstackStart(),
-		react(),
-	],
+	// These unit tests need JSX and Vite globs. Start's route plugin requires Vitest 5.
+	plugins: [react()],
 	resolve: {
 		alias: {
 			"@": resolve(import.meta.dirname, "./src"),

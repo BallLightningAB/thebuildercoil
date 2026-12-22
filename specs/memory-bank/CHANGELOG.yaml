@@ -1,8 +1,18 @@
 entries:
+  - date: "2026-12-22"
+    version: 0.1.16.4
+    issue: "Dependency maintenance / PR #73"
+    commit: "pending"
+    status: done
+    title: "fix(security): patch semver and parse5 in grouped updates"
+    details: |-
+      - Restore both pnpm overrides and patch semver 6 and 7 and parse5 while retaining the proposed Nitro release.
+      - Verify frozen installation, audits, tests, production build, English dates, feed and draft visibility.
+      Refs: v0.1.16.4 I3Fix I3Test I3Docs PR-73
   - date: "2026-12-11"
     version: 0.1.16.3
     issue: "Dependency maintenance / PR #71"
-    commit: "pending"
+    commit: "9ad789ea686dbefa74387789570225e8a4e73fad"
     status: done
     title: "chore(deps): apply the grouped update and retain security fixes"
     details: |-

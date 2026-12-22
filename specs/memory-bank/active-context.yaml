@@ -1,5 +1,5 @@
 meta:
-  release: 0.1.16.3
+  release: 0.1.16.4
   repo: github.com/BallLightningAB/thebuildercoil
   pdd_version: "v0.3.0"
   current_changes: see specs/current-changes/
@@ -36,6 +36,20 @@ guardrails:
     # Note: the former "Integrate with Chronomation API (Phase 2)" next step was
     # retired in v0.1.12 — Chronomation is paused and archived under Ball Lightning.
     recent_done:
+      - id: dependency-security-review-2026-12-22
+        issue: "Dependency maintenance / PR #73"
+        title: "Repair the grouped update and patch semver and parse5"
+        status: done
+        links:
+          pr: "https://github.com/BallLightningAB/thebuildercoil/pull/73"
+        deliverables:
+          - "[I3Fix] Restore both overrides and patch vulnerable transitive dependencies"
+          - "[I3Test] Check English dates, draft visibility, feed and production packaging"
+          - "[I3Docs] Record the dependency review"
+        remaining_deliverables: []
+        progress_log:
+          - covers: [I3Fix, I3Test, I3Docs]
+            note: "2026-12-22. Updated semver to 6.3.2 and 7.8.6 and parse5 to 8.1.1. See current-changes/dependency-security-review-2026-12-22.md for validation and the PR for hosted checks."
       - id: grouped-dependency-review-2026-12-11
         issue: "Dependency maintenance / PR #71"
         title: "Verify grouped dependency updates after the December security repair"
