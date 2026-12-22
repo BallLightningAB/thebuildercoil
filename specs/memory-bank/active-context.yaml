@@ -1,5 +1,5 @@
 meta:
-  release: 0.1.16.4
+  release: 0.1.16.5
   repo: github.com/BallLightningAB/thebuildercoil
   pdd_version: "v0.3.0"
   current_changes: see specs/current-changes/
@@ -36,6 +36,20 @@ guardrails:
     # Note: the former "Integrate with Chronomation API (Phase 2)" next step was
     # retired in v0.1.12 — Chronomation is paused and archived under Ball Lightning.
     recent_done:
+      - id: codeql-2026-12-22
+        issue: "Security / CodeQL"
+        title: "Enable extended CodeQL scanning and pin workflow actions"
+        status: done
+        links:
+          scan: "https://github.com/BallLightningAB/thebuildercoil/actions/runs/51176888055"
+        deliverables:
+          - "[I3Fix] Pin actions at verified upstream commits"
+          - "[I3Test] Check the initial Actions and JavaScript/TypeScript analyses"
+          - "[I3Docs] Document the managed configuration and verification steps"
+        remaining_deliverables: []
+        progress_log:
+          - covers: [I3Fix, I3Test, I3Docs]
+            note: "2026-12-22. GitHub confirmed weekly extended scans. The initial run identified two unpinned actions and no application alerts. See current-changes/codeql-2026-12-22.md."
       - id: dependency-security-review-2026-12-22
         issue: "Dependency maintenance / PR #73"
         title: "Repair the grouped update and patch semver and parse5"

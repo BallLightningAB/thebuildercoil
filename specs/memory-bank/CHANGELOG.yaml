@@ -1,8 +1,20 @@
 entries:
   - date: "2026-12-22"
+    version: 0.1.16.5
+    issue: "Security / CodeQL"
+    commit: "pending"
+    status: done
+    title: "fix(ci): pin GitHub Actions after extended CodeQL scan"
+    details: |-
+      - Enable managed CodeQL scanning for Actions and JavaScript/TypeScript with the extended suite and weekly schedule.
+      - Address alerts 1 and 2 by pinning Gitleaks and pnpm setup. Pin the other workflow actions at their current releases.
+      - Record the initial scan and post-push verification steps.
+
+      Refs: v0.1.16.5 I3Fix I3Test I3Docs
+  - date: "2026-12-22"
     version: 0.1.16.4
     issue: "Dependency maintenance / PR #73"
-    commit: "pending"
+    commit: "2e2f36d10aa1c4896d3a820fa00cb43fe3b5c93e"
     status: done
     title: "fix(security): patch semver and parse5 in grouped updates"
     details: |-
@@ -582,19 +594,3 @@ entries:
       - Add meta field with item count and generation timestamp
 
       Refs: v0.1.9 #8 I8D1 I8D2 I8D3 I8D4
-  - date: "2026-01-23"
-    version: 0.1.8.9
-    issue: "Content"
-    commit: 21a594b07b4b4c3d9975211e6ea4cf1a9c54e83e
-    status: done
-    title: "feat(content): add blog post on brand system refactoring and documentation restructuring"
-    details: |-
-      - Write and publish comprehensive blog post covering brand system refactoring work
-      - Document the creation of shared brand system repository with three core documents
-      - Explain the documentation drift problem and solution architecture
-      - Add code examples showing YAML reference patterns
-      - Include PDD vs Architecture vs Design System decision guide
-      - Add public/media/style.md for coherent image generation assistance
-      - Update file structure overview to reflect actual brand-system repository contents
-
-      Refs: v0.1.8.9
